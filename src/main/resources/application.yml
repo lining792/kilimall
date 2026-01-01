@@ -1,0 +1,66 @@
+server:
+  port: 8080
+
+spring:
+  web:
+    resources:
+      cache:
+        period: 0
+      static-locations: classpath:/static/
+  devtools:
+    restart:
+      enabled: true
+  application:
+    name: product-migration
+  
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+  
+  datasource:
+    url: jdbc:h2:file:./data/migration;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+
+# 阿里云DashScope配置
+dashscope:
+  api-key: ${DASHSCOPE_API_KEY:}
+
+# 迁移工具配置
+migration:
+  # 并发配置
+  crawler:
+    thread-pool-size: 3
+    timeout-seconds: 30
+  
+  uploader:
+    thread-pool-size: 3
+    retry-times: 3
+  
+  # NLP配置
+  nlp:
+    top-k: 3
+
+logging:
+  level:
+    root: INFO
+    com.migration: DEBUG
+    org.springframework.web: WARN
+    org.hibernate: WARN
+    org.apache: WARN
